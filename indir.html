@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LogEscape · İndir</title>
+<meta name="description" content="LogEscape: alarmı kapatmak için oyunu bitir. Ertele tuşu yok.">
+<meta property="og:title" content="LogEscape · Ertele tuşu olmayan alarm">
+<meta property="og:description" content="Alarmı kapatmak için mini bir oyun kazan. iPhone için App Store'da.">
+<meta name="theme-color" content="#FF8A14">
+<style>
+  :root { --o:#FF8A14; --ink:#16141F; --cream:#FFF4E6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--ink); color:#fff; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:460px; margin:0 auto; min-height:100vh; padding:calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:20px; }
+  .head { display:flex; align-items:center; gap:14px; }
+  .icon { width:64px; height:64px; border-radius:16px; background:var(--o); display:flex; align-items:center; justify-content:center; font-size:34px; box-shadow:0 10px 30px rgba(255,138,20,.35); }
+  .head b { font-size:26px; letter-spacing:-.5px; display:block; }
+  .head span { color:#ffffffaa; font-size:15px; }
+  h1 { font-size:34px; line-height:1.08; letter-spacing:-1px; }
+  h1 em { font-style:normal; color:var(--o); }
+  .card { background:#ffffff10; border:1px solid #ffffff1a; border-radius:22px; padding:18px; }
+  .steps { list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .steps li { display:flex; gap:12px; align-items:flex-start; font-size:17px; line-height:1.35; }
+  .n { flex:0 0 30px; height:30px; border-radius:99px; background:var(--o); color:var(--ink); font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .dots { display:inline-flex; gap:3px; background:#fff; color:var(--ink); border-radius:8px; padding:2px 8px; font-weight:900; letter-spacing:1px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border:0; border-radius:18px; padding:18px; font-size:18px; font-weight:800; text-decoration:none; cursor:pointer; font-family:inherit; }
+  .primary { background:var(--o); color:var(--ink); }
+  .ghost { background:#fff; color:var(--ink); }
+  .muted { color:#ffffff99; font-size:14px; text-align:center; line-height:1.4; }
+  .arrow { position:fixed; top:calc(8px + env(safe-area-inset-top)); right:16px; font-size:46px; animation:bob 1s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(-8px); } }
+  .toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(120px); background:#fff; color:var(--ink); font-weight:700; padding:12px 20px; border-radius:99px; transition:transform .25s; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .hide { display:none !important; }
+  .feat { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .feat div { background:#ffffff0d; border-radius:16px; padding:12px 8px; text-align:center; font-size:13px; color:#ffffffcc; }
+  .feat div b { display:block; font-size:24px; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="arrow hide" id="arrow">↗️</div>
+<main>
+  <div class="head">
+    <div class="icon">⏰</div>
+    <div><b>LogEscape</b><span>Ertele tuşu olmayan alarm</span></div>
+  </div>
+
+  <!-- TikTok / Instagram uygulama içi tarayıcı -->
+  <section id="inapp" class="hide" style="display:flex;flex-direction:column;gap:20px">
+    <h1>Uygulamayı indirmek için <em>tarayıcıda aç</em> 👇</h1>
+    <div class="card">
+      <ol class="steps">
+        <li><span class="n">1</span><span>Sağ üstteki <span class="dots">•••</span> simgesine dokun</span></li>
+        <li><span class="n">2</span><span><b>“Tarayıcıda aç”</b> ya da <b>“Safari'de aç”</b> seçeneğine bas</span></li>
+        <li><span class="n">3</span><span>Açılan sayfada <b>App Store</b> butonuna dokun, bitti ✅</span></li>
+      </ol>
+    </div>
+    <a class="btn primary" id="safariBtn" href="#">🧭 Safari'de aç</a>
+    <button class="btn ghost" id="copyBtn">🔗 Linki kopyala</button>
+    <p class="muted">Kopyaladıysan Safari'yi açıp adres çubuğuna yapıştır.<br>TikTok, App Store linklerini kendi içinde açmıyor; bu yüzden bu adım gerekiyor.</p>
+  </section>
+
+  <!-- Normal tarayıcı -->
+  <section id="normal" class="hide" style="display:flex;flex-direction:column;gap:20px">
+    <h1>Alarmı kapatmak için <em>oyunu bitir.</em></h1>
+    <div class="feat">
+      <div><b>🌋</b>9 sabah oyunu</div>
+      <div><b>🔒</b>Ertele tuşu yok</div>
+      <div><b>🔥</b>Uyanma serisi</div>
+    </div>
+    <a class="btn primary" id="storeBtn" href="https://apps.apple.com/tr/app/logescape-alarm-clock-game/id6804365506"> App Store'dan indir</a>
+    <p class="muted hide" id="android"></p>
+  </section>
+</main>
+<div class="toast" id="toast">Link kopyalandı ✓</div>
+
+<script>
+  var STORE = "https://apps.apple.com/tr/app/logescape-alarm-clock-game/id6804365506";
+  var ua = navigator.userAgent || "";
+  var inApp = /BytedanceWebview|musical_ly|TikTok|trill|Instagram|FBAN|FBAV|Snapchat/i.test(ua);
+  var iOS = /iPhone|iPad|iPod/i.test(ua);
+  var android = /Android/i.test(ua);
+  var here = location.href.split("#")[0];
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (inApp) {
+    $("inapp").classList.remove("hide");
+    $("arrow").classList.remove("hide");
+    // iOS: Safari'ye özel şema (destekleyen uygulama içi tarayıcılarda doğrudan Safari'yi açar)
+    $("safariBtn").href = iOS ? "x-safari-" + here : here;
+    if (!iOS) $("safariBtn").classList.add("hide");
+  } else {
+    $("normal").classList.remove("hide");
+    if (iOS) {
+      setTimeout(function () { location.href = STORE; }, 400);
+    } else if (android) {
+      $("android").textContent = "LogEscape şu an sadece iPhone için. Android sürümü yakında.";
+      $("android").classList.remove("hide");
+    }
+  }
+
+  $("copyBtn").addEventListener("click", function () {
+    var done = function () { var t = $("toast"); t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(here).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var i = document.createElement("input"); i.value = here; document.body.appendChild(i); i.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(i);
+    }
+  });
+</script>
+</body>
+</html>
