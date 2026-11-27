@@ -27,47 +27,48 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--ink); }
   body { font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 440px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
+  main { max-width: 440px; margin: 0 auto; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; padding: calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom)); }
+  section { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .hide { display: none !important; }
 
   /* üst bar */
-  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
-  .top img { width: 38px; height: 38px; border-radius: 10px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 2.2vh; flex: 0 0 auto; }
+  .top img { width: 34px; height: 34px; border-radius: 9px; }
   .top b { font-weight: 700; font-size: 17px; letter-spacing: -0.2px; }
 
-  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  h1 { font-size: 38px; line-height: 1.04; font-weight: 800; letter-spacing: -1.6px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8vh; }
+  h1 { font-size: clamp(26px, 4.9vh, 38px); line-height: 1.04; font-weight: 800; letter-spacing: -1.6px; }
   h1 .o { color: var(--orange-deep); }
-  .lead { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .lead { margin-top: 1.2vh; font-size: clamp(13.5px, 2.1vh, 16px); line-height: 1.45; color: var(--muted); }
 
   /* uygulamadaki "sıradaki görev" kartı gibi */
   .hero {
-    position: relative; margin-top: 24px; height: 300px; border-radius: 30px; overflow: hidden;
+    position: relative; margin-top: 2vh; flex: 1 1 auto; min-height: 120px; border-radius: 26px; overflow: hidden;
     background: linear-gradient(160deg, #FF9A2E 0%, #FF7A0A 100%);
   }
-  .hero .art { position: absolute; right: -40px; bottom: -30px; width: 290px; }
-  .hero .phone { position: absolute; width: 150px; border-radius: 26px; border: 6px solid #17151F; box-shadow: 0 18px 40px rgba(60,20,0,.35); }
-  .hero .p1 { left: 18px; top: 26px; transform: rotate(-6deg); }
-  .hero .p2 { left: 128px; top: 64px; transform: rotate(5deg); }
+  .hero .art { position: absolute; right: -40px; bottom: -30px; width: 75%; }
+  .hero .phone { position: absolute; width: 38%; max-width: 160px; border-radius: 26px; border: 6px solid #17151F; box-shadow: 0 18px 40px rgba(60,20,0,.35); }
+  .hero .p1 { left: 6%; top: 8%; transform: rotate(-6deg); }
+  .hero .p2 { left: 36%; top: 18%; transform: rotate(5deg); }
   .chip { position: absolute; right: 16px; top: 16px; background: rgba(255,255,255,.22); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; padding: 7px 12px; border-radius: 99px; }
 
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 12px; }
-  .fact b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-  .fact span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 2px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1.4vh; flex: 0 0 auto; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2vh 10px; }
+  .fact b { display: block; font-size: clamp(16px, 2.6vh, 20px); font-weight: 800; letter-spacing: -0.5px; }
+  .fact span { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 2px; }
 
   .btn {
-    display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 16px;
-    border: 0; border-radius: 22px; padding: 20px 22px; font: 600 17px "Poppins", sans-serif; text-decoration: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 1.4vh; flex: 0 0 auto;
+    border: 0; border-radius: 20px; padding: clamp(13px, 2.2vh, 19px) 20px; font: 600 16px "Poppins", sans-serif; text-decoration: none; cursor: pointer;
   }
   .btn svg { flex: 0 0 auto; }
   .dark { background: var(--ink); color: #fff; }
   .light { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
   .btn .l { display: flex; align-items: center; gap: 12px; }
-  .note { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+  .note { margin-top: 1vh; text-align: center; font-size: 13px; color: var(--muted); }
 
   /* uygulama içi tarayıcı: menü maketi */
-  .mock { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 14px; }
+  .mock { margin-top: 2vh; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 12px; flex: 0 0 auto; }
   .bar { display: flex; align-items: center; gap: 10px; background: #F1EEEA; border-radius: 14px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
   .bar .x { font-size: 18px; line-height: 1; color: var(--ink); }
   .bar .url { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -76,13 +77,13 @@
   .dots::after { content: ""; position: absolute; inset: -5px; border-radius: 14px; border: 2.5px solid var(--orange); animation: ring 1.6s ease-out infinite; }
   @keyframes ring { 0% { opacity: 1; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.35); } }
   .menu { margin: 10px 0 0 auto; width: 74%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .menu div { padding: 12px 14px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  .menu div { padding: 1.2vh 14px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
   .menu div:first-child { border-top: 0; }
   .menu .hit { color: var(--ink); font-weight: 600; background: #FFF1E2; display: flex; justify-content: space-between; align-items: center; }
   .menu .hit::after { content: ""; width: 8px; height: 8px; border-radius: 9px; background: var(--orange); }
 
-  .steps { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
-  .steps li { display: flex; gap: 12px; align-items: baseline; font-size: 15.5px; line-height: 1.45; }
+  .steps { list-style: none; margin-top: 1.8vh; display: grid; gap: 0.9vh; flex: 1 1 auto; align-content: start; }
+  .steps li { display: flex; gap: 12px; align-items: baseline; font-size: clamp(13.5px, 2.1vh, 15.5px); line-height: 1.45; }
   .steps .n { flex: 0 0 auto; font-weight: 800; color: var(--orange-deep); }
 
   .pointer { position: fixed; top: calc(4px + env(safe-area-inset-top)); right: 8px; width: 92px; pointer-events: none; animation: nudge 1.4s ease-in-out infinite; }
@@ -90,7 +91,7 @@
 
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 140%); background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 99px; transition: transform .25s ease; }
   .toast.show { transform: translate(-50%, 0); }
-  footer { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer { margin-top: 1.2vh; text-align: center; font-size: 11px; color: var(--muted); flex: 0 0 auto; }
   footer a { color: inherit; }
 </style>
 </head>
@@ -111,7 +112,7 @@
   <section id="inapp" class="hide">
     <p class="eyebrow">Bir adım kaldı</p>
     <h1>Safari'de aç, <span class="o">App Store gelsin.</span></h1>
-    <p class="lead">TikTok, App Store bağlantılarını kendi içinde açmıyor. Sağ üstteki menüden tarayıcıya geç, gerisi otomatik.</p>
+    <p class="lead">TikTok, App Store bağlantılarını kendi içinde açmıyor. Tarayıcıya geç, gerisi otomatik.</p>
 
     <div class="mock" aria-hidden="true">
       <div class="bar">
@@ -144,7 +145,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#17151F" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#17151F" stroke-width="2"/></svg>
         Bağlantıyı kopyala
       </span>
-      <span style="font-size:13px;color:var(--muted);font-weight:500">Safari'ye yapıştır</span>
+      <span style="font-size:12.5px;color:var(--muted);font-weight:500">Safari'ye yapıştır</span>
     </button>
   </section>
 
@@ -152,7 +153,7 @@
   <section id="normal" class="hide">
     <p class="eyebrow">iPhone için alarm</p>
     <h1>Alarmı susturmak için <span class="o">oyunu kazan.</span></h1>
-    <p class="lead">Sabah alarm çaldığında kısa bir oyun açılır. Bitirmeden susmaz, ertele tuşu da yok.</p>
+    <p class="lead">Alarm çalınca kısa bir oyun açılır. Bitirmeden susmaz.</p>
 
     <div class="hero">
       <img class="art" src="img/volcano.jpg" alt="" style="mix-blend-mode:multiply;opacity:.9">
