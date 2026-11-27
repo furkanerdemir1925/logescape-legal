@@ -91,6 +91,14 @@
 
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 140%); background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 99px; transition: transform .25s ease; }
   .toast.show { transform: translate(-50%, 0); }
+  .scrim { position: fixed; inset: 0; background: rgba(23,21,31,.45); z-index: 5; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-width: 440px; margin: 0 auto; background: var(--bg); border-radius: 26px 26px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px rgba(0,0,0,.25); animation: up .28s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  .sheet .grab { width: 44px; height: 5px; border-radius: 9px; background: #D9D4CC; margin: 0 auto 12px; }
+  .sheet h2 { font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px; }
+  .sheet h2 .o { color: var(--orange-deep); }
+  .sheet .mock { margin-top: 12px; }
+  .sheet .steps { margin-top: 12px; }
   footer { margin-top: 1.2vh; text-align: center; font-size: 11px; color: var(--muted); flex: 0 0 auto; }
   footer a { color: inherit; }
 </style>
@@ -109,10 +117,11 @@
   </div>
 
   <!-- TikTok / Instagram içinden gelenler -->
-  <section id="inapp" class="hide">
+  <div class="scrim hide" id="scrim"></div>
+  <section id="inapp" class="sheet hide">
+    <div class="grab"></div>
     <p class="eyebrow">Bir adım kaldı</p>
-    <h1>Safari'de aç, <span class="o">App Store gelsin.</span></h1>
-    <p class="lead">TikTok, App Store bağlantılarını kendi içinde açmıyor. Tarayıcıya geç, gerisi otomatik.</p>
+    <h2>TikTok bu bağlantıyı açmıyor. <span class="o">Tarayıcıda aç.</span></h2>
 
     <div class="mock" aria-hidden="true">
       <div class="bar">
@@ -130,16 +139,9 @@
     <ol class="steps">
       <li><span class="n">1</span><span>Sağ üstteki <b>•••</b> menüsüne dokun.</span></li>
       <li><span class="n">2</span><span><b>Tarayıcıda aç</b> seçeneğini seç.</span></li>
-      <li><span class="n">3</span><span>Safari açılınca App Store kendiliğinden gelir.</span></li>
+      <li><span class="n">3</span><span>Açılan sayfada <b>App Store'dan indir</b>'e dokun.</span></li>
     </ol>
 
-    <a class="btn dark" id="safariBtn" href="#">
-      <span class="l">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6Z" fill="#FF8A14"/></svg>
-        Safari'de aç
-      </span>
-      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
     <button class="btn light" id="copyBtn" type="button">
       <span class="l">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="#17151F" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="#17151F" stroke-width="2"/></svg>
@@ -191,15 +193,32 @@
   var here = location.href.split("#")[0];
   var $ = function (id) { return document.getElementById(id); };
 
-  if (inApp) {
+  // Her zaman asıl sayfa görünür
+  $("normal").classList.remove("hide");
+  if (android) $("android").classList.remove("hide");
+
+  function showSheet() {
+    $("scrim").classList.remove("hide");
     $("inapp").classList.remove("hide");
     $("pointer").classList.remove("hide");
-    if (iOS) $("safariBtn").href = "x-safari-" + here;
-    else $("safariBtn").classList.add("hide");
-  } else {
-    $("normal").classList.remove("hide");
-    if (iOS) setTimeout(function () { location.href = STORE; }, 600);
-    else if (android) $("android").classList.remove("hide");
+  }
+  $("scrim").addEventListener("click", function () {
+    $("scrim").classList.add("hide"); $("inapp").classList.add("hide"); $("pointer").classList.add("hide");
+  });
+
+  if (inApp) {
+    // TikTok/Instagram içinde: butona basınca önce Safari'yi doğrudan açmayı dene, olmazsa talimatı göster
+    $("storeBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (iOS) {
+        location.href = "x-safari-" + STORE;
+        setTimeout(function () { if (!document.hidden) showSheet(); }, 1200);
+      } else {
+        showSheet();
+      }
+    });
+  } else if (iOS) {
+    setTimeout(function () { location.href = STORE; }, 600);
   }
 
   $("copyBtn").addEventListener("click", function () {
